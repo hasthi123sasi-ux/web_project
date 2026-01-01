@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Event - Velvet Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-container">
+                <h2 class="section-title">Book Your Private Theatre</h2>
+
+                <!-- Booking Steps -->
+                <div class="booking-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div>Event Details</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>Select Theme</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>Review & Pay</div>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <form id="bookingForm" onsubmit="return validateForm(event)">
+                    <!-- Step 1: Event Details -->
+                    <div id="step1" class="booking-step">
+                        <h3>Event Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="error-message">Please enter your full name</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message">Please enter a valid email</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                                <span class="error-message">Please enter a valid phone number</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="theatre">Select Theatre *</label>
+                            <select id="theatre" name="theatre" required>
+                                <option value="">Choose a theatre</option>
+                                <option value="royal">Royal Cinema Hall - €350</option>
+                                <option value="platinum">Platinum Screen - €250</option>
+                                <option value="vip">VIP Lounge Theatre - €200</option>
+                                <option value="grand">Grand Auditorium - €500</option>
+                                <option value="cozy">Cozy Cinema - €150</option>
+                                <option value="elite">Elite Screening Room - €400</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Event Date *</label>
+                                <input type="date" id="date" name="date" required>
+                                <span class="error-message">Please select a date</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Event Time *</label>
+                                <input type="time" id="time" name="time" required>
+                                <span class="error-message">Please select a time</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guests">Number of Guests *</label>
+                                <input type="number" id="guests" name="guests" min="1" max="100" required>
+                                <span class="error-message">Please enter number of guests</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventType">Event Type *</label>
+                                <select id="eventType" name="eventType" required>
+                                    <option value="">Select type</option>
+                                    <option value="birthday">Birthday Party</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="movie">Movie Screening</option>
+                                    <option value="wedding">Wedding Reception</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requirements">Special Requirements</label>
+                            <textarea id="requirements" name="requirements" placeholder="Any special requests or requirements..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn-primary" onclick="nextStep(2)">Continue to Theme Selection</button>
+                    </div>
+
+                    <!-- Step 2: Theme Selection -->
+                    <div id="step2" class="booking-step hidden">
+                        <h3>Choose Your Decor Theme</h3>
+                        <p>Select a theme package to enhance your event experience</p>
+
+                        <div class="theme-grid">
+                            <div class="theme-option" onclick="selectTheme('classic', 50)">
+                                <div class="theme-icon">🎭</div>
+                                <h4>Classic</h4>
+                                <p>+€50</p>
+                            </div>
+                            <div class="theme-option" onclick="selectTheme('birthday', 75)">
+                                <div class="theme-icon">🎂</div>
+                                <h4>Birthday Bash</h4>
+                                <p>+€75</p>
+                            </div>
+                            <div class="theme-option" onclick="selectTheme('romantic', 100)">
+                                <div class="theme-icon">💕</div>
+                                <h4>Romantic</h4>
+                                <p>+€100</p>
+                            </div>
+                            <div class="theme-option" onclick="selectTheme('corporate', 80)">
+                                <div class="theme-icon">💼</div>
+                                <h4>Corporate</h4>
+                                <p>+€80</p>
+                            </div>
+                            <div class="theme-option" onclick="selectTheme('halloween', 90)">
+                                <div class="theme-icon">🎃</div>
+                                <h4>Halloween</h4>
+                                <p>+€90</p>
+                            </div>
+                            <div class="theme-option" onclick="selectTheme('christmas', 120)">
+                                <div class="theme-icon">🎄</div>
+                                <h4>Christmas</h4>
+                                <p>+€120</p>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="selectedTheme" name="theme">
+                        <input type="hidden" id="themePrice" value="0">
+
+                        <div class="btn-group mt-2">
+                            <button type="button" class="btn-secondary" onclick="prevStep(1)">Back</button>
+                            <button type="button" class="btn-primary" onclick="nextStep(3)">Continue to Review</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Booking Summary -->
+                    <div id="step3" class="booking-step hidden">
+                        <h3>Booking Summary</h3>
+                        <p>Please review your booking details before proceeding to payment</p>
+
+                        <div class="booking-summary">
+                            <div class="summary-item">
+                                <span>Name:</span>
+                                <span id="summaryName"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Email:</span>
+                                <span id="summaryEmail"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Phone:</span>
+                                <span id="summaryPhone"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Theatre:</span>
+                                <span id="summaryTheatre"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Date & Time:</span>
+                                <span id="summaryDateTime"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Guests:</span>
+                                <span id="summaryGuests"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Event Type:</span>
+                                <span id="summaryEventType"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Theme Package:</span>
+                                <span id="summaryTheme"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Theatre Fee:</span>
+                                <span id="summaryTheatreFee"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Theme Fee:</span>
+                                <span id="summaryThemeFee"></span>
+                            </div>
+                            <div class="summary-item summary-total">
+                                <span>Total Amount:</span>
+                                <span id="summaryTotal"></span>
+                            </div>
+                        </div>
+
+                        <div class="btn-group mt-2">
+                            <button type="button" class="btn-secondary" onclick="prevStep(2)">Back</button>
+                            <button type="button" class="btn-primary" onclick="proceedToPayment()">Proceed to Payment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+        
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+
+        // Theatre prices
+        const theatrePrices = {
+            royal: 350,
+            platinum: 250,
+            vip: 200,
+            grand: 500,
+            cozy: 150,
+            elite: 400
+        };
+
+        let selectedThemePrice = 0;
+
+        // Step navigation
+        function nextStep(step) {
+            if (step === 2) {
+                if (!validateStep1()) return;
+            }
+            if (step === 3) {
+                updateSummary();
+            }
+            
+            document.querySelectorAll('.booking-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+            
+            document.querySelectorAll('.step').forEach((s, i) => {
+                s.classList.remove('active');
+                if (i < step) s.classList.add('active');
+            });
+        }
+
+        function prevStep(step) {
+            nextStep(step);
+        }
+
+        // Validate step 1
+        function validateStep1() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const theatre = document.getElementById('theatre').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+
+            if (!name || !email || !phone || !theatre || !date || !time || !guests) {
+                alert('Please fill in all required fields');
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Theme selection
+        function selectTheme(theme, price) {
+            document.querySelectorAll('.theme-option').forEach(t => t.classList.remove('selected'));
+            event.target.closest('.theme-option').classList.add('selected');
+            document.getElementById('selectedTheme').value = theme;
+            document.getElementById('themePrice').value = price;
+            selectedThemePrice = price;
+        }
+
+        // Update summary
+        function updateSummary() {
+            const theatre = document.getElementById('theatre');
+            const theatreValue = theatre.value;
+            const theatrePrice = theatrePrices[theatreValue] || 0;
+            const themePrice = parseInt(document.getElementById('themePrice').value) || 0;
+            const total = theatrePrice + themePrice;
+
+            document.getElementById('summaryName').textContent = document.getElementById('name').value;
+            document.getElementById('summaryEmail').textContent = document.getElementById('email').value;
+            document.getElementById('summaryPhone').textContent = document.getElementById('phone').value;
+            document.getElementById('summaryTheatre').textContent = theatre.options[theatre.selectedIndex].text;
+            document.getElementById('summaryDateTime').textContent = 
+                document.getElementById('date').value + ' at ' + document.getElementById('time').value;
+            document.getElementById('summaryGuests').textContent = document.getElementById('guests').value;
+            
+            const eventType = document.getElementById('eventType');
+            document.getElementById('summaryEventType').textContent = eventType.options[eventType.selectedIndex].text;
+            
+            const themeName = document.getElementById('selectedTheme').value || 'None';
+            document.getElementById('summaryTheme').textContent = 
+                themeName.charAt(0).toUpperCase() + themeName.slice(1);
+            
+            document.getElementById('summaryTheatreFee').textContent = '€' + theatrePrice;
+            document.getElementById('summaryThemeFee').textContent = '€' + themePrice;
+            document.getElementById('summaryTotal').textContent = '€' + total;
+        }
+
+        // Proceed to payment
+        function proceedToPayment() {
+            // Store booking data in sessionStorage
+            const bookingData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                theatre: document.getElementById('theatre').options[document.getElementById('theatre').selectedIndex].text,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                guests: document.getElementById('guests').value,
+                eventType: document.getElementById('eventType').options[document.getElementById('eventType').selectedIndex].text,
+                theme: document.getElementById('selectedTheme').value,
+                theatrePrice: theatrePrices[document.getElementById('theatre').value],
+                themePrice: parseInt(document.getElementById('themePrice').value) || 0,
+                total: theatrePrices[document.getElementById('theatre').value] + (parseInt(document.getElementById('themePrice').value) || 0)
+            };
+            
+            sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+            window.location.href = 'payment.html';
+        }
+
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>

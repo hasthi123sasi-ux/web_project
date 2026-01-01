@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Theatres - Velvet Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="theatre-listings" style="padding-top: 2rem;">
+        <div class="container">
+            <h2 class="section-title">Available Theatres</h2>
+            
+            <!-- Search and Filter -->
+            <div class="booking-container">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <select id="location">
+                            <option value="">All Locations</option>
+                            <option value="city">Dublin City Centre</option>
+                            <option value="south">South Dublin</option>
+                            <option value="north">North Dublin</option>
+                            <option value="west">West Dublin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="capacity">Minimum Capacity</label>
+                        <select id="capacity">
+                            <option value="">Any Capacity</option>
+                            <option value="20">20+ seats</option>
+                            <option value="30">30+ seats</option>
+                            <option value="50">50+ seats</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="budget">Max Budget (€)</label>
+                        <input type="number" id="budget" placeholder="Enter max budget">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date">
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="filterTheatres()">Search Theatres</button>
+            </div>
+
+            <!-- Theatre Listings -->
+            <div class="theatre-grid mt-3">
+                <div class="theatre-card">
+                    <div class="theatre-image">🎬</div>
+                    <div class="theatre-info">
+                        <h3>Royal Cinema Hall</h3>
+                        <p>Luxurious private theatre with velvet seating and premium facilities</p>
+                        <div class="theatre-details">
+                            <span>📍 Dublin City Centre</span>
+                            <span>👥 50 seats</span>
+                            <span>⏱️ 4-hour slot</span>
+                            <span>🎵 Dolby Atmos</span>
+                        </div>
+                        <div class="theatre-price">€350/event</div>
+                        <p><strong>Amenities:</strong> Catering, Bar, Projection, Sound System</p>
+                        <a href="booking.html?theatre=royal" class="btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="theatre-card">
+                    <div class="theatre-image">🎪</div>
+                    <div class="theatre-info">
+                        <h3>Platinum Screen</h3>
+                        <p>Modern theatre with state-of-the-art technology</p>
+                        <div class="theatre-details">
+                            <span>📍 South Dublin</span>
+                            <span>👥 30 seats</span>
+                            <span>⏱️ 3-hour slot</span>
+                            <span>🎵 Surround Sound</span>
+                        </div>
+                        <div class="theatre-price">€250/event</div>
+                        <p><strong>Amenities:</strong> Catering, WiFi, HD Projection</p>
+                        <a href="booking.html?theatre=platinum" class="btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="theatre-card">
+                    <div class="theatre-image">🌟</div>
+                    <div class="theatre-info">
+                        <h3>VIP Lounge Theatre</h3>
+                        <p>Intimate setting perfect for private celebrations</p>
+                        <div class="theatre-details">
+                            <span>📍 North Dublin</span>
+                            <span>👥 20 seats</span>
+                            <span>⏱️ 3-hour slot</span>
+                            <span>🎵 Premium Audio</span>
+                        </div>
+                        <div class="theatre-price">€200/event</div>
+                        <p><strong>Amenities:</strong> Lounge Area, Catering, Bar Service</p>
+                        <a href="booking.html?theatre=vip" class="btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="theatre-card">
+                    <div class="theatre-image">🎭</div>
+                    <div class="theatre-info">
+                        <h3>Grand Auditorium</h3>
+                        <p>Spacious venue ideal for large corporate events</p>
+                        <div class="theatre-details">
+                            <span>📍 West Dublin</span>
+                            <span>👥 80 seats</span>
+                            <span>⏱️ 5-hour slot</span>
+                            <span>🎵 Concert Audio</span>
+                        </div>
+                        <div class="theatre-price">€500/event</div>
+                        <p><strong>Amenities:</strong> Stage, Full Catering, AV Equipment</p>
+                        <a href="booking.html?theatre=grand" class="btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="theatre-card">
+                    <div class="theatre-image">🎥</div>
+                    <div class="theatre-info">
+                        <h3>Cozy Cinema</h3>
+                        <p>Small and comfortable theatre for family gatherings</p>
+                        <div class="theatre-details">
+                            <span>📍 South Dublin</span>
+                            <span>👥 15 seats</span>
+                            <span>⏱️ 2-hour slot</span>
+                            <span>🎵 Basic Audio</span>
+                        </div>
+                        <div class="theatre-price">€150/event</div>
+                        <p><strong>Amenities:</strong> Snacks, Drinks, Streaming</p>
+                        <a href="booking.html?theatre=cozy" class="btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="theatre-card">
+                    <div class="theatre-image">🎬</div>
+                    <div class="theatre-info">
+                        <h3>Elite Screening Room</h3>
+                        <p>Premium experience with luxury recliner seating</p>
+                        <div class="theatre-details">
+                            <span>📍 Dublin City Centre</span>
+                            <span>👥 40 seats</span>
+                            <span>⏱️ 4-hour slot</span>
+                            <span>🎵 THX Certified</span>
+                        </div>
+                        <div class="theatre-price">€400/event</div>
+                        <p><strong>Amenities:</strong> Recliners, Full Bar, Gourmet Catering</p>
+                        <a href="booking.html?theatre=elite" class="btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+        
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+
+        // Filter functionality
+        function filterTheatres() {
+            alert('Filtering theatres based on your criteria...');
+        }
+    </script>
+</body>
+</html>

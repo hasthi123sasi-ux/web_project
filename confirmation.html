@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - Velvet Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-container text-center">
+                <div style="font-size: 5rem; color: var(--success-color);">✓</div>
+                <h2 class="section-title" style="color: var(--success-color);">Booking Confirmed!</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                    Thank you for choosing Velvet Screen. Your booking has been confirmed.
+                </p>
+
+                <!-- Booking Details -->
+                <div class="booking-summary">
+                    <h3>Booking Details</h3>
+                    <div class="summary-item">
+                        <span>Booking ID:</span>
+                        <span id="confirmBookingId" style="font-weight: 700; color: var(--primary-color);"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Name:</span>
+                        <span id="confirmName"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Email:</span>
+                        <span id="confirmEmail"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Theatre:</span>
+                        <span id="confirmTheatre"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date & Time:</span>
+                        <span id="confirmDateTime"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Guests:</span>
+                        <span id="confirmGuests"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Theme Package:</span>
+                        <span id="confirmTheme"></span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>Amount Paid:</span>
+                        <span id="confirmTotal"></span>
+                    </div>
+                </div>
+
+                <!-- Points Earned -->
+                <div class="success-message mt-3">
+                    <h3>🎉 You've earned <span id="pointsEarned"></span> reward points!</h3>
+                    <p>Use your points for discounts on future bookings</p>
+                </div>
+
+                <!-- Next Steps -->
+                <div style="background: var(--light-bg); padding: 2rem; border-radius: 10px; margin-top: 2rem; text-align: left;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">What's Next?</h3>
+                    <ul style="line-height: 2;">
+                        <li>✉️ A confirmation email has been sent to your email address</li>
+                        <li>📱 You will receive an SMS reminder 24 hours before your event</li>
+                        <li>🎫 Please bring a valid ID on the day of your event</li>
+                        <li>📞 For any changes, contact us at least 48 hours in advance</li>
+                    </ul>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="btn-group mt-3">
+                    <a href="index.html" class="btn-secondary">Back to Home</a>
+                    <a href="rewards.html" class="btn-primary">View Rewards</a>
+                    <button class="btn-primary" onclick="downloadReceipt()">Download Receipt</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+        
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+
+        // Load confirmation data
+        window.addEventListener('DOMContentLoaded', function() {
+            const storedData = sessionStorage.getItem('confirmationData');
+            if (!storedData) {
+                alert('No confirmation data found. Redirecting to home page...');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const confirmData = JSON.parse(storedData);
+            displayConfirmation(confirmData);
+        });
+
+        // Display confirmation details
+        function displayConfirmation(data) {
+            document.getElementById('confirmBookingId').textContent = data.bookingId;
+            document.getElementById('confirmName').textContent = data.name;
+            document.getElementById('confirmEmail').textContent = data.email;
+            document.getElementById('confirmTheatre').textContent = data.theatre;
+            document.getElementById('confirmDateTime').textContent = 
+                data.date + ' at ' + data.time;
+            document.getElementById('confirmGuests').textContent = data.guests;
+            document.getElementById('confirmTheme').textContent = 
+                data.theme ? data.theme.charAt(0).toUpperCase() + data.theme.slice(1) : 'None';
+            document.getElementById('confirmTotal').textContent = '€' + data.total;
+            document.getElementById('pointsEarned').textContent = data.pointsEarned;
+        }
+
+        // Download receipt
+        function downloadReceipt() {
+            alert('Receipt download functionality would be implemented here. Your receipt has been sent to your email.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Header Component - Import this in all pages -->
+<header class="main-header">
+    <div class="container">
+        <div class="logo">
+            <h1>Velvet Screen</h1>
+            <p class="tagline">Private Theatre Experiences</p>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="theatres.html">Theatres</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="rewards.html">Rewards</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="booking.html" class="btn-book">Book Now</a>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<script>
+// Mobile menu toggle function
+function toggleMobileMenu() {
+    const nav = document.querySelector('.main-nav');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    nav.classList.toggle('active');
+    toggle.classList.toggle('active');
+}
+</script>

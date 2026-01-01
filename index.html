@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Screen - Private Theatre Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Import header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Experience Cinema Like Never Before</h2>
+                <p>Book your private theatre for movies, celebrations, and special events</p>
+                <a href="booking.html" class="cta-button">Book Your Event Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Velvet Screen?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Private Theatres</h3>
+                    <p>Enjoy exclusive access to premium theatres with state-of-the-art facilities</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Themed Decor</h3>
+                    <p>Choose from stunning decor packages to match your event theme</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Secure Booking</h3>
+                    <p>Easy online payment with multiple secure payment options</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Rewards Program</h3>
+                    <p>Earn points on every booking and redeem for exclusive discounts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍿</div>
+                    <h3>Premium Amenities</h3>
+                    <p>Full catering services, sound systems, and projection equipment</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated team is always here to help with your bookings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Theatres -->
+    <section class="theatre-listings">
+        <div class="container">
+            <h2 class="section-title">Featured Theatres</h2>
+            <div class="theatre-grid">
+                <div class="theatre-card">
+                    <div class="theatre-image">🎬</div>
+                    <div class="theatre-info">
+                        <h3>Royal Cinema Hall</h3>
+                        <p>Luxurious private theatre in the heart of Dublin</p>
+                        <div class="theatre-details">
+                            <span>📍 Dublin City Centre</span>
+                            <span>👥 50 seats</span>
+                            <span>⏱️ 4-hour slot</span>
+                        </div>
+                        <div class="theatre-price">€350/event</div>
+                        <a href="theatres.html" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="theatre-card">
+                    <div class="theatre-image">🎪</div>
+                    <div class="theatre-info">
+                        <h3>Platinum Screen</h3>
+                        <p>Modern theatre with premium sound and projection</p>
+                        <div class="theatre-details">
+                            <span>📍 South Dublin</span>
+                            <span>👥 30 seats</span>
+                            <span>⏱️ 3-hour slot</span>
+                        </div>
+                        <div class="theatre-price">€250/event</div>
+                        <a href="theatres.html" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="theatre-card">
+                    <div class="theatre-image">🌟</div>
+                    <div class="theatre-info">
+                        <h3>VIP Lounge Theatre</h3>
+                        <p>Intimate setting perfect for special occasions</p>
+                        <div class="theatre-details">
+                            <span>📍 North Dublin</span>
+                            <span>👥 20 seats</span>
+                            <span>⏱️ 3-hour slot</span>
+                        </div>
+                        <div class="theatre-price">€200/event</div>
+                        <a href="theatres.html" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="theatres.html" class="cta-button">Browse All Theatres</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero" style="min-height: 300px;">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Ready to Create Unforgettable Memories?</h2>
+                <p>Start planning your perfect event today</p>
+                <a href="booking.html" class="cta-button">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Import footer -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+        
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+    </script>
+</body>
+</html>

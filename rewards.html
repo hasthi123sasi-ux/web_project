@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards Program - Velvet Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="rewards-section">
+        <div class="container">
+            <!-- Rewards Header -->
+            <div class="rewards-header">
+                <h2>Your Rewards Balance</h2>
+                <div class="points-display" id="totalPoints">1,250</div>
+                <p>Points available for redemption</p>
+            </div>
+
+            <!-- How it Works -->
+            <div class="booking-container mt-3">
+                <h3 style="color: var(--primary-color);">How It Works</h3>
+                <div class="features-grid" style="margin-top: 1.5rem;">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎫</div>
+                        <h4>Earn Points</h4>
+                        <p>Get 10 points for every €1 spent on bookings</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💎</div>
+                        <h4>Get More</h4>
+                        <p>Earn bonus points through referrals and reviews</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Rewards -->
+            <h2 class="section-title mt-3">Redeem Your Points</h2>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <h3>€10 Discount</h3>
+                    <div class="reward-points">500 Points</div>
+                    <p>Get €10 off your next booking</p>
+                    <button class="btn-primary" onclick="redeemReward(500, '€10 Discount')">Redeem Now</button>
+                </div>
+
+                <div class="reward-card">
+                    <h3>€25 Discount</h3>
+                    <div class="reward-points">1,000 Points</div>
+                    <p>Save €25 on any theatre booking</p>
+                    <button class="btn-primary" onclick="redeemReward(1000, '€25 Discount')">Redeem Now</button>
+                </div>
+
+                <div class="reward-card">
+                    <h3>€50 Discount</h3>
+                    <div class="reward-points">1,800 Points</div>
+                    <p>Enjoy €50 off your booking</p>
+                    <button class="btn-primary" disabled>Not Enough Points</button>
+                </div>
+
+                <div class="reward-card">
+                    <h3>Free Theme Package</h3>
+                    <div class="reward-points">1,200 Points</div>
+                    <p>Get any theme package absolutely free</p>
+                    <button class="btn-primary" onclick="redeemReward(1200, 'Free Theme Package')">Redeem Now</button>
+                </div>
+
+                <div class="reward-card">
+                    <h3>VIP Upgrade</h3>
+                    <div class="reward-points">2,000 Points</div>
+                    <p>Upgrade to our premium VIP theatre</p>
+                    <button class="btn-primary" disabled>Not Enough Points</button>
+                </div>
+
+                <div class="reward-card">
+                    <h3>Special Event Package</h3>
+                    <div class="reward-points">2,500 Points</div>
+                    <p>Complete event package with catering</p>
+                    <button class="btn-primary" disabled>Not Enough Points</button>
+                </div>
+            </div>
+
+            <!-- Earn More Points -->
+            <div class="booking-container mt-3">
+                <h3 style="color: var(--primary-color);">Ways to Earn More Points</h3>
+                <div class="summary-item">
+                    <span>📅 Book an Event</span>
+                    <span>10 points per €1 spent</span>
+                </div>
+                <div class="summary-item">
+                    <span>👥 Refer a Friend</span>
+                    <span>200 bonus points per referral</span>
+                </div>
+                <div class="summary-item">
+                    <span>⭐ Write a Review</span>
+                    <span>50 points per review</span>
+                </div>
+                <div class="summary-item">
+                    <span>📱 Follow on Social Media</span>
+                    <span>25 points per platform</span>
+                </div>
+                <div class="summary-item">
+                    <span>🎂 Birthday Bonus</span>
+                    <span>100 points on your birthday</span>
+                </div>
+            </div>
+
+            <!-- Points History -->
+            <div class="points-history">
+                <h2 class="section-title">Points History</h2>
+                <div class="history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Points</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10 Nov 2025</td>
+                                <td>Theatre Booking - Royal Cinema</td>
+                                <td class="points-earned">+350</td>
+                                <td>1,250</td>
+                            </tr>
+                            <tr>
+                                <td>05 Nov 2025</td>
+                                <td>Review Posted</td>
+                                <td class="points-earned">+50</td>
+                                <td>900</td>
+                            </tr>
+                            <tr>
+                                <td>01 Nov 2025</td>
+                                <td>Friend Referral</td>
+                                <td class="points-earned">+200</td>
+                                <td>850</td>
+                            </tr>
+                            <tr>
+                                <td>28 Oct 2025</td>
+                                <td>Redeemed: €10 Discount</td>
+                                <td class="points-redeemed">-500</td>
+                                <td>650</td>
+                            </tr>
+                            <tr>
+                                <td>25 Oct 2025</td>
+                                <td>Theatre Booking - VIP Lounge</td>
+                                <td class="points-earned">+200</td>
+                                <td>1,150</td>
+                            </tr>
+                            <tr>
+                                <td>20 Oct 2025</td>
+                                <td>Social Media Follow</td>
+                                <td class="points-earned">+25</td>
+                                <td>950</td>
+                            </tr>
+                            <tr>
+                                <td>15 Oct 2025</td>
+                                <td>Theatre Booking - Platinum Screen</td>
+                                <td class="points-earned">+250</td>
+                                <td>925</td>
+                            </tr>
+                            <tr>
+                                <td>10 Oct 2025</td>
+                                <td>Account Registration Bonus</td>
+                                <td class="points-earned">+100</td>
+                                <td>675</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+        
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+
+        // Current points balance
+        let currentPoints = 1250;
+
+        // Redeem reward
+        function redeemReward(pointsCost, rewardName) {
+            if (currentPoints >= pointsCost) {
+                if (confirm(`Are you sure you want to redeem ${pointsCost} points for ${rewardName}?`)) {
+                    currentPoints -= pointsCost;
+                    document.getElementById('totalPoints').textContent = currentPoints.toLocaleString();
+                    
+                    alert(`Success! You've redeemed ${rewardName}. Your new balance is ${currentPoints} points.`);
+                    
+                    // Update button states
+                    updateRewardButtons();
+                }
+            } else {
+                alert('You do not have enough points for this reward.');
+            }
+        }
+
+        // Update reward buttons based on points
+        function updateRewardButtons() {
+            const rewards = [
+                { points: 500, index: 0 },
+                { points: 1000, index: 1 },
+                { points: 1800, index: 2 },
+                { points: 1200, index: 3 },
+                { points: 2000, index: 4 },
+                { points: 2500, index: 5 }
+            ];
+
+            const buttons = document.querySelectorAll('.reward-card .btn-primary');
+            
+            rewards.forEach((reward, i) => {
+                if (currentPoints >= reward.points) {
+                    buttons[i].disabled = false;
+                    buttons[i].textContent = 'Redeem Now';
+                } else {
+                    buttons[i].disabled = true;
+                    buttons[i].textContent = 'Not Enough Points';
+                }
+            });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', function() {
+            updateRewardButtons();
+        });
+    </script>
+</body>
+</html>

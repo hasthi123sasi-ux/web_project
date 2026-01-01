@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Velvet Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="text-center mb-3">Have questions? We're here to help!</p>
+
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Theatre Street<br>Dublin 2, Ireland</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+353 1 234 5678<br>Mon-Sun: 9:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@velvetscreen.com<br>support@velvetscreen.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div>
+                            <h4>Follow Us</h4>
+                            <div class="social-links" style="margin-top: 0.5rem;">
+                                <a href="#">FB</a>
+                                <a href="#">TW</a>
+                                <a href="#">IG</a>
+                                <a href="#">LI</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours -->
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--white); border-radius: 10px;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Business Hours</h4>
+                        <div class="summary-item">
+                            <span>Monday - Friday:</span>
+                            <span>9:00 AM - 10:00 PM</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Saturday - Sunday:</span>
+                            <span>10:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Public Holidays:</span>
+                            <span>11:00 AM - 9:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm" onsubmit="return submitContact(event)">
+                        <div class="form-group">
+                            <label for="contactName">Full Name *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number</label>
+                            <input type="tel" id="contactPhone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+                            <select id="contactSubject" required>
+                                <option value="">Select a subject</option>
+                                <option value="booking">Booking Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="partnership">Partnership Opportunity</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" rows="6" required 
+                                      placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="booking-container mt-3">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                
+                <div style="text-align: left;">
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            How far in advance should I book?
+                        </h4>
+                        <p>We recommend booking at least 2 weeks in advance, especially for weekends and popular dates. However, we do accept last-minute bookings based on availability.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            What is your cancellation policy?
+                        </h4>
+                        <p>Cancellations made 48 hours or more before the event receive a full refund. Cancellations within 48 hours are subject to a 50% cancellation fee.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            Can I bring my own food and drinks?
+                        </h4>
+                        <p>Outside food and beverages are not permitted. However, we offer comprehensive catering packages that can be customized to your preferences.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            Do you provide AV equipment?
+                        </h4>
+                        <p>Yes, all our theatres come equipped with state-of-the-art projection systems, sound equipment, and screens. Technical support is also available during your event.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            How do the reward points work?
+                        </h4>
+                        <p>You earn 10 points for every €1 spent on bookings. Points can be redeemed for discounts, free upgrades, and special packages. Points never expire!</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            Can I modify my booking after confirmation?
+                        </h4>
+                        <p>Yes, you can modify your booking up to 72 hours before the event date. Please contact our support team for assistance with modifications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+        
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+
+        // Submit contact form
+        function submitContact(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields');
+                return false;
+            }
+
+            // Simulate form submission
+            alert(`Thank you, ${name}! Your message has been sent successfully. We'll get back to you within 24 hours.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
